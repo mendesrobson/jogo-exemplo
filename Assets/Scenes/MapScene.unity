@@ -389,7 +389,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 30ae64835df03bb4885bc3d7d73f861e, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 82580c1168d0edd4eb362c1056861229, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &698700212
 GameObject:
@@ -873,7 +873,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 49c8a43b9af439744af6969813e27c4b, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 7750224017342ba40b432732783a1f7a, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &1705913475
 GameObject:
@@ -1007,7 +1007,7 @@ Transform:
   m_GameObject: {fileID: 1705913475}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1025,6 +1025,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca4c1e7826e33bf4da1cf3a32055210c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  clickEffectPrefab: {fileID: 8516206382113765301, guid: 72c9a5ea27e287645b4a7c6c818cc230, type: 3}
 --- !u!1 &1832562817
 GameObject:
   m_ObjectHideFlags: 0
@@ -1175,8 +1176,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e9fa4e1d8773d544bb28c9de2012abb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
+  modoAtual: 0
+  target: {fileID: 1705913480}
+  offset: {x: -10, y: 15, z: -10}
   panSpeed: 20
   panBorderThickness: 15
+  weightLimit: 5
+  smoothSpeed: 5
 --- !u!1 &1959603447
 GameObject:
   m_ObjectHideFlags: 0

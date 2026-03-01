@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.InputSystem; // Adicionamos a biblioteca do novo sistema
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
     private NavMeshAgent agent;
     private Camera mainCamera;
+
+    [Header("Efeitos Visuais")]
+    public GameObject clickEffectPrefab; // Arraste o prefab aqui na Unity
 
     void Start()
     {
@@ -15,24 +18,27 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        // Prevenção de segurança: verifica se há um mouse conectado
         if (Mouse.current == null) return;
 
-        // Verifica o clique do botão DIREITO do mouse no novo sistema
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
-            // Pega a posição exata do ponteiro do mouse na tela
             Vector2 mousePos = Mouse.current.position.ReadValue();
-
-            // Cria o raio da câmera até o ponto clicado
             Ray ray = mainCamera.ScreenPointToRay(mousePos);
             RaycastHit hit;
 
-            // Se o raio atingir o chão (ou qualquer objeto com colisão)
             if (Physics.Raycast(ray, out hit))
             {
-                // Manda o boneco caminhar até lá
-                agent.SetDestination(hit.point);
+                if (agent.isOnNavMesh)
+                {
+                    agent.SetDestination(hit.point);
+
+                    // Cria o efeito visual no ponto exato do clique
+                    // Somamos 0.1f no eixo Y para o efeito não "brigar" com a textura do chão
+                    if (clickEffectPrefab != null)
+                    {
+                        Instantiate(clickEffectPrefab, hit.point + new Vector3(0, 0.1f, 0), Quaternion.identity);
+                    }
+                }
             }
         }
     }
